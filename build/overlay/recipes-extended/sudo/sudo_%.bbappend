@@ -1,5 +1,5 @@
 # Replace the stock /etc/sudoers: members of group sudo get full sudo with their own password.
-# No NOPASSWD and no !authenticate anywhere (build/tools/check_image_accounts.py greps for both).
+# No NOPASSWD and no !authenticate anywhere (build/checks/check_image_accounts.py greps for both).
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://sudoers"

@@ -7,11 +7,12 @@
 # systemd-analyze is available, that the unit forms no ordering cycle against stubs shaped like
 # the real boot ordering (verify exits 0 on a cycle, so its output is grepped). No bitbake.
 #
-# Usage: timeout 60 build/test-data-guard.sh
+# Usage: timeout 60 build/tests/test-data-guard.sh
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dir="$here/overlay/recipes-extended/thing-revived-data-guard"
+build="$(cd "$here/.." && pwd)"
+dir="$build/overlay/recipes-extended/thing-revived-data-guard"
 src="$dir/files/thing-revived-data-guard.sh"
 unit="$dir/files/thing-revived-data-guard.service"
 recipe="$dir/thing-revived-data-guard.bb"

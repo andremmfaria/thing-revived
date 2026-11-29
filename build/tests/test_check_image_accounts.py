@@ -16,13 +16,15 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+BUILD = os.path.dirname(HERE)
+CHECKS = os.path.join(BUILD, "checks")
+sys.path.insert(0, CHECKS)
 
-import check_image_accounts as cia  # noqa: E402
+import image_accounts as cia  # noqa: E402
 
-FIXTURES = os.path.join(HERE, "fixtures")
+FIXTURES = os.path.join(CHECKS, "fixtures")
 GOOD = os.path.join(FIXTURES, "good")
-TOOL = os.path.join(HERE, "check_image_accounts.py")
+TOOL = os.path.join(CHECKS, "check_image_accounts.py")
 
 # bad case -> substrings that must each appear in at least one failure line
 BAD_CASES = {
@@ -68,10 +70,7 @@ BAD_CASES = {
     "sudoers_no_rule": ["no '%sudo ALL=(ALL:ALL) ALL' rule"],
     "sudo_missing": ["no sudo binary"],
     "pam_nullok": ["nullok in /etc/pam.d/common-auth"],
-    # Fixture directory kept from the old "securetty has stray entries" case (fixtures/bad/** are
-    # not renamed here since removing one is not an option, see the T-D1.3 return notes); its
-    # content and expected message now match the current rule: ttyAML0 must always be listed.
-    "securetty_entries": ["/etc/securetty does not list ttyAML0"],
+    "securetty_missing_ttyAML0": ["/etc/securetty does not list ttyAML0"],
     "uart_autologin": [
         "autologin in", "the shared serial-getty template must stay untouched in every build"
     ],
@@ -457,7 +456,7 @@ class BbappendEnableRemoval(Base):
     become exported shell variables) against a scratch copy of the good fixture."""
 
     BBAPPEND = os.path.join(
-        HERE, os.pardir, "overlay", "recipes-core", "images", "superbird-kiosk-prod-image.bbappend"
+        BUILD, "overlay", "recipes-core", "images", "superbird-kiosk-prod-image.bbappend"
     )
     LINKS = [
         "etc/systemd/system/basic.target.wants/android-tools-adbd.service",
@@ -509,7 +508,7 @@ class BbappendEnableRemoval(Base):
         self.assertNotIn('ROOTFS_POSTPROCESS_COMMAND += "thing_revived_assert_accounts', text)
 
     def test_recipe_ships_preset(self):
-        recipe_dir = os.path.join(HERE, os.pardir, "overlay", "recipes-extended", "thing-revived-device-apply")
+        recipe_dir = os.path.join(BUILD, "overlay", "recipes-extended", "thing-revived-device-apply")
         with open(os.path.join(recipe_dir, "thing-revived-device-apply.bb")) as handle:
             recipe = handle.read()
         self.assertIn("file://00-thing-revived.preset", recipe)

@@ -57,7 +57,7 @@ do_install() {
     install -d -m 0755 ${D}${datadir}/thing-revived
     install -d -m 0755 ${D}${ACCOUNTS_SHAREDIR}
 
-    # Effective dev flags, read by build/tools/check_image_accounts.py.
+    # Effective dev flags, read by build/checks/check_image_accounts.py.
     adb=0
     uart=0
     [ "${THING_REVIVED_ENABLE_ADB}" = "1" ] && adb=1

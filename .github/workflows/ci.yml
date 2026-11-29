@@ -88,7 +88,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: generator unit tests
-        run: python build/tools/test_toml_to_js.py
+        run: python build/tests/test_toml_to_js.py
       - name: config/*.toml parse check
         run: python build/tools/toml_to_js.py --check config/*.toml
       - name: build-image.sh CONFIG_ONLY smoke test

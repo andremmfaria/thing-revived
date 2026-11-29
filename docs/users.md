@@ -93,7 +93,7 @@ The root is read-only and A/B. shadow-utils (`useradd`, `chpasswd`, `passwd` and
 - The parent `/var/lib/thing-revived`, `/var/lib/thing-revived/etc` and the work directory stay `0700`.
 - Files inside the upper keep their own modes, so `shadow` stays `0400`.
 - The script runs the `chmod` lines on every start, not only on creation, so an upper created earlier with the wrong mode is repaired at the next boot.
-- Regression guards: `build/tools/check_image_accounts.py` fails an image whose installed script does not set these modes, and `build/tools/rootfs_selftest.sh` runs the script's `chmod` lines on a scratch tree and asserts the result.
+- Regression guards: `build/checks/check_image_accounts.py` fails an image whose installed script does not set these modes, and `build/checks/rootfs_selftest.sh` runs the script's `chmod` lines on a scratch tree and asserts the result.
 
 ### Boot ordering and degraded mode
 

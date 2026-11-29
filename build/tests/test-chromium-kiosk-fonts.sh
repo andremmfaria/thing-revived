@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Host check for the chromium-kiosk font drop (docs/research/packages-and-usr-overlay-plan.md
-# section 2.4). Asserts the bbappend sits where bitbake will parse it once build-image.sh has
+# Host check for the chromium-kiosk font drop. Asserts the bbappend sits where bitbake will parse it once build-image.sh has
 # copied build/overlay/ into the example layer, and that it removes both font packages from
 # RDEPENDS. It does not run bitbake.
 #
-# Usage: build/test-chromium-kiosk-fonts.sh
+# Usage: build/tests/test-chromium-kiosk-fonts.sh
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-overlay="$here/overlay"
+build="$(cd "$here/.." && pwd)"
+overlay="$build/overlay"
 dir="$overlay/recipes-graphics/chromium-kiosk"
 file="$dir/chromium-kiosk_%.bbappend"
-script="$here/build-image.sh"
+script="$build/build-image.sh"
 
 status=0
 pass() { echo "PASS [chromium-kiosk-fonts] $1"; }

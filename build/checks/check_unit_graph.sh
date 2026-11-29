@@ -7,11 +7,11 @@
 # stubbed means the check proved nothing).
 #
 # Usage:
-#   build/tools/check_unit_graph.sh              good set, then the deliberately broken draft
-#   build/tools/check_unit_graph.sh --rootfs DIR verify the units already installed in an
+#   build/checks/check_unit_graph.sh              good set, then the deliberately broken draft
+#   build/checks/check_unit_graph.sh --rootfs DIR verify the units already installed in an
 #                                                extracted image rootfs (real sshd.socket and
 #                                                drop-ins), no stubs
-#   build/tools/check_unit_graph.sh --bad-only   only the broken draft (exits nonzero)
+#   build/checks/check_unit_graph.sh --bad-only   only the broken draft (exits nonzero)
 #
 # Exit 0 only when the good set is clean AND the broken draft is caught. In --rootfs mode, exit 0
 # only when the real image unit set is clean. systemd-analyze is not installed on the device, so

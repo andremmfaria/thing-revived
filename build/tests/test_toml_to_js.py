@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOL = os.path.join(HERE, "toml_to_js.py")
+TOOL = os.path.join(os.path.dirname(HERE), "tools", "toml_to_js.py")
 PREFIX = "window.THING_CONFIG = "
 
 

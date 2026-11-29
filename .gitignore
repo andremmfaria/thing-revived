@@ -16,5 +16,5 @@
 
 # Defensive: no SSH key is baked into the image, and none may be committed.
 *.authorized_keys
-!/build/tools/fixtures/**
+!/build/checks/fixtures/**
 __pycache__/

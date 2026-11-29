@@ -13,11 +13,12 @@
 # since the non-dereferencing property under test (presence-checked, never `ln -sf` on an
 # existing link) does not depend on which `ln` implementation runs it.
 #
-# Usage: build/test-adbd-relink.sh
+# Usage: build/tests/test-adbd-relink.sh
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dropin="$here/overlay/recipes-core/superbird-usb-gadget/superbird-usb-gadget/zz-thing-revived-toggle.conf"
+build="$(cd "$here/.." && pwd)"
+dropin="$build/overlay/recipes-core/superbird-usb-gadget/superbird-usb-gadget/zz-thing-revived-toggle.conf"
 
 status=0
 

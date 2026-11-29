@@ -5,15 +5,16 @@
 # works (extracted from the bbappend and run against fixtures, with a negative case), and the
 # packagegroup bbappend drops the placeholder daemon. It does not run bitbake.
 #
-# Usage: timeout 60 build/test-bandaid-removal.sh
+# Usage: timeout 60 build/tests/test-bandaid-removal.sh
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-overlay="$here/overlay"
+build="$(cd "$here/.." && pwd)"
+overlay="$build/overlay"
 bbappend="$overlay/recipes-core/images/superbird-kiosk-prod-image.bbappend"
 wks="$overlay/files/wic/superbird-mainline-nobandaid.wks.in"
 pgroup="$overlay/recipes-core/packagegroups/packagegroup-superbird-kiosk-core.bbappend"
-script="$here/build-image.sh"
+script="$build/build-image.sh"
 
 status=0
 pass() { echo "PASS [bandaid-removal] $1"; }

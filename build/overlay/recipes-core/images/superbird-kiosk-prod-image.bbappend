@@ -77,7 +77,7 @@ IMAGE_INSTALL:append = " \
 "
 
 # ---------------------------------------------------------------------------
-# Baked owner tools (docs/research/packages-and-usr-overlay-plan.md). Package names checked
+# Baked owner tools. Package names checked
 # against the upstream recipes and pkgdata: the glibc ldd package is `ldd` (there is no
 # glibc-ldd), libgpiod ships `libgpiod-tools`, and python3-pip's RDEPENDS (python3-compile,
 # -html, -image, -io, -json, -multiprocessing, -netserver, -pickle, -setuptools, -tomllib,

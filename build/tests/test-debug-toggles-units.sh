@@ -3,7 +3,7 @@
 # usb-bind pair, the uart-root console unit and the stock serial getty, together with the boot
 # apply units (docs/research/device-settings-plan.md sections 4.4 and 7.2). `systemd-analyze
 # verify` exits 0 even when it prints an ordering cycle, so its TEXT output is what gets checked,
-# the same pattern build/tools/rootfs_selftest.sh and build/tools/check_unit_graph.sh use. The
+# the same pattern build/checks/rootfs_selftest.sh and build/checks/check_unit_graph.sh use. The
 # sshd.socket side of the graph is covered by check_unit_graph.sh and is not repeated here.
 #
 # This script owns its own stub root: it copies the real shipped unit files from build/overlay/
@@ -14,11 +14,12 @@
 # and the verify run names every shipped unit explicitly, so Conflicts= and After= between them
 # are part of the transaction.
 #
-# Usage: build/test-debug-toggles-units.sh
+# Usage: build/tests/test-debug-toggles-units.sh
 set -u
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-overlay="$here/overlay"
+build="$(cd "$here/.." && pwd)"
+overlay="$build/overlay"
 
 status=0
 

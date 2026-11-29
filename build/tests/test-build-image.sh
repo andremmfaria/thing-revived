@@ -2,12 +2,12 @@
 # test-build-image.sh - tests for CONFIG_ONLY mode and the generated flags kas
 # file of build-image.sh. No clone, cargo or kas is run.
 #
-# Usage: build/test-build-image.sh
+# Usage: build/tests/test-build-image.sh
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BUILD="${SCRIPT_DIR}/build-image.sh"
+BUILD="${SCRIPT_DIR}/../build-image.sh"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/thing-revived-test.XXXXXX")"
 trap 'rm -rf -- "${WORK}"' EXIT
 
@@ -20,7 +20,7 @@ bad() { fail=$((fail + 1)); echo "FAIL $1"; }
 # The fake HOME hides the real mise config, so mise would refuse it as untrusted.
 # Trust the real config dir and the repo through the env var (never `mise trust`).
 REAL_HOME="${HOME}"
-export MISE_TRUSTED_CONFIG_PATHS="${REAL_HOME}/.config/mise:$(cd "${SCRIPT_DIR}/.." && pwd)${MISE_TRUSTED_CONFIG_PATHS:+:${MISE_TRUSTED_CONFIG_PATHS}}"
+export MISE_TRUSTED_CONFIG_PATHS="${REAL_HOME}/.config/mise:$(cd "${SCRIPT_DIR}/../.." && pwd)${MISE_TRUSTED_CONFIG_PATHS:+:${MISE_TRUSTED_CONFIG_PATHS}}"
 rc=0
 HOME="${WORK}/nohome" CONFIG_ONLY=1 CONFIG_OUT_DIR="${WORK}/cfg" "${BUILD}" >"${WORK}/out" 2>&1 || rc=$?
 if [ "${rc}" -eq 0 ] && [ -f "${WORK}/cfg/config.generated.js" ]; then ok "CONFIG_ONLY needs no key"; else bad "CONFIG_ONLY (exit ${rc}: $(tr '\n' ' ' <"${WORK}/out"))"; fi
