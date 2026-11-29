@@ -47,7 +47,7 @@ Build and flash the image with `build/build-image.sh` and `build/flash-image.sh`
 - [Wi-Fi](docs/wifi.md)
 - [Build and flash](docs/yocto-build-and-flash.md)
 - [Dependency surface](docs/dependency-surface.md)
-- [Coming soon](docs/coming-soon.md)
+- [TODO](docs/todo.md)
 - [Research](docs/research/)
 
 ## License

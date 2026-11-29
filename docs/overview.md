@@ -14,7 +14,7 @@ This file is the entry point. It links out to the detailed write-ups rather than
 - [`users.md`](users.md): accounts, the first-boot password on the M button screen, SSH login as `kiosk`, the Users menu, security limits and recovery. Not yet built or run on a device.
 - [`terminal.md`](terminal.md): the on-device terminal feature: a vendored xterm.js + FitAddon UI backed by a PTY agent, driven by a Bluetooth-paired keyboard plus the device's buttons/knob for session chrome.
 - [`dependency-surface.md`](dependency-surface.md): what this project actually depends on to run.
-- [`coming-soon.md`](coming-soon.md): an unscheduled backlog of ideas, not a roadmap.
+- [`todo.md`](todo.md): open work and an unscheduled backlog of ideas, not a roadmap.
 - [`research/`](research/): the full research trail, in the order it was produced:
   - [`research.md`](research/research.md): hardware deep dive, firmware/community-project landscape, Bluetooth transport design, smart-home controller command-layer options.
   - [`webapp-feasibility.md`](research/webapp-feasibility.md): what can run on-device, cross-compilation questions, candidate UI architectures.
