@@ -2,7 +2,7 @@
 //! docs/research/settings-menu-feasibility.md §4 and
 //! docs/research/bt-peripheral-pairing-workflow.md §4 (agent mechanics).
 //!
-//! D-Bus client choice: `zbus` (blocking API), not `busctl`/`dbus-send`
+//! D-Bus client choice: `zbus` (async API driven through `zbus::block_on`), not `busctl`/`dbus-send`
 //! subprocesses - see the doc comment on `register_agent()` for why a
 //! subprocess tool can't do the one thing that actually requires a real
 //! D-Bus library here (exporting an `org.bluez.Agent1` object BlueZ calls
@@ -28,8 +28,8 @@ use std::sync::mpsc::{channel, Sender};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
-use zbus::blocking::Connection;
-use zbus::zvariant::{ObjectPath, OwnedValue};
+use zbus::Connection;
+use zbus::{ObjectPath, OwnedVariant as OwnedValue};
 
 /// BlueZ's own documented default (`Adapter1.DiscoverableTimeout`) and the
 /// pairing-workflow doc's recommended bound (§5.3: "120-180s is BlueZ's
@@ -51,6 +51,42 @@ pub const SCAN_POLL_INTERVAL: Duration = Duration::from_secs(2);
 const BLUEZ_DEST: &str = "org.bluez";
 const AGENT_PATH: &str = "/thing_revived/agent";
 const AGENT_CAPABILITY: &str = "KeyboardDisplay";
+
+/// zbus 6 has no `blocking` module: its API is async and a program without
+/// its own runtime drives it with `zbus::block_on`. This thin wrapper keeps
+/// every call site below synchronous and unchanged in shape.
+fn block_on<F: std::future::Future>(f: F) -> F::Output {
+    zbus::block_on(f)
+}
+
+struct BlockingProxy<'a>(zbus::Proxy<'a>);
+
+impl<'a> BlockingProxy<'a> {
+    fn new(conn: &Connection, dest: &'a str, path: &'a str, interface: &'a str) -> zbus::Result<Self> {
+        block_on(zbus::Proxy::new(conn, dest, path, interface)).map(BlockingProxy)
+    }
+
+    fn get_property<T>(&self, name: &str) -> zbus::Result<T>
+    where
+        T: zbus::export::serde::de::DeserializeOwned + zbus::zvariant::Type,
+    {
+        block_on(self.0.get_property(name))
+    }
+
+    fn set_property<T>(&self, name: &str, value: T) -> zbus::fdo::Result<()>
+    where
+        T: zbus::export::serde::Serialize + zbus::zvariant::Type,
+    {
+        block_on(self.0.set_property(name, value))
+    }
+
+    fn call_method<B>(&self, name: &str, body: &B) -> zbus::Result<zbus::Message>
+    where
+        B: zbus::export::serde::Serialize + zbus::zvariant::DynamicType,
+    {
+        block_on(self.0.call_method(name, body))
+    }
+}
 
 /// Shared handle the WS layer holds: the open system-bus connection plus
 /// the one in-flight confirmation channel (at most one pairing attempt is
@@ -192,7 +228,7 @@ impl Agent {
 /// existing "never panic on a D-Bus shrug" convention.
 fn device_is_hid_keyboard(conn: &Connection, address: &str) -> bool {
     let path = address_to_device_path(address);
-    let Ok(proxy) = zbus::blocking::Proxy::new(conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
+    let Ok(proxy) = BlockingProxy::new(conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
     else {
         return false;
     };
@@ -218,8 +254,8 @@ fn device_is_hid_keyboard(conn: &Connection, address: &str) -> bool {
     false
 }
 
-fn adapter_proxy(conn: &Connection) -> zbus::Result<zbus::blocking::Proxy<'_>> {
-    zbus::blocking::Proxy::new(conn, BLUEZ_DEST, ADAPTER_PATH, "org.bluez.Adapter1")
+fn adapter_proxy(conn: &Connection) -> zbus::Result<BlockingProxy<'_>> {
+    BlockingProxy::new(conn, BLUEZ_DEST, ADAPTER_PATH, "org.bluez.Adapter1")
 }
 
 /// Connects to the system bus and registers this process's pairing agent.
@@ -227,7 +263,7 @@ fn adapter_proxy(conn: &Connection) -> zbus::Result<zbus::blocking::Proxy<'_>> {
 /// not panicked on - the buttons/knob/brightness/timezone features must
 /// keep working even if Bluetooth is unavailable for some reason.
 pub fn connect_and_register_agent(events: Sender<AgentEvent>, cfg: &BluetoothConfig) -> Result<BtHandle, AppError> {
-    let conn = Connection::system().map_err(|e| AppError::failed(format!("system bus connect: {e}")))?;
+    let conn = block_on(Connection::system()).map_err(|e| AppError::failed(format!("system bus connect: {e}")))?;
     let pending_confirm = Arc::new(Mutex::new(None));
     let auto_confirm_hid = Arc::new(Mutex::new(false));
 
@@ -237,12 +273,11 @@ pub fn connect_and_register_agent(events: Sender<AgentEvent>, cfg: &BluetoothCon
         auto_confirm_hid: auto_confirm_hid.clone(),
         confirm_timeout: Duration::from_secs(cfg.confirm_timeout_secs),
     };
-    conn.object_server()
-        .at(AGENT_PATH, agent)
+    block_on(conn.object_server().at(AGENT_PATH, agent))
         .map_err(|e| AppError::failed(format!("export Agent1 object: {e}")))?;
 
     let agent_manager =
-        zbus::blocking::Proxy::new(&conn, BLUEZ_DEST, "/org/bluez", "org.bluez.AgentManager1")
+        BlockingProxy::new(&conn, BLUEZ_DEST, "/org/bluez", "org.bluez.AgentManager1")
             .map_err(|e| AppError::failed(format!("AgentManager1 proxy: {e}")))?;
     let path = ObjectPath::try_from(AGENT_PATH).map_err(|e| AppError::failed(format!("agent path: {e}")))?;
     agent_manager
@@ -326,7 +361,7 @@ pub fn stop_scan(handle: &BtHandle) -> Result<(), AppError> {
 /// zvariant 4, but it derefs to `Value`, whose `Str` variant does.
 fn value_to_string(v: &OwnedValue) -> Option<String> {
     match &**v {
-        zbus::zvariant::Value::Str(s) => Some(s.to_string()),
+        zbus::Variant::Str(s) => Some(s.to_string()),
         _ => None,
     }
 }
@@ -336,7 +371,7 @@ fn value_to_string(v: &OwnedValue) -> Option<String> {
 /// needs (`Paired`, `Connected`).
 fn value_to_bool(v: &OwnedValue) -> Option<bool> {
     match &**v {
-        zbus::zvariant::Value::Bool(b) => Some(*b),
+        zbus::Variant::Bool(b) => Some(*b),
         _ => None,
     }
 }
@@ -347,7 +382,7 @@ fn value_to_bool(v: &OwnedValue) -> Option<bool> {
 /// unit-tested below with no D-Bus connection) share one type instead of
 /// repeating this nested-generic signature twice.
 type ManagedObjects = std::collections::HashMap<
-    zbus::zvariant::OwnedObjectPath,
+    zbus::OwnedObjectPath,
     std::collections::HashMap<String, std::collections::HashMap<String, OwnedValue>>,
 >;
 
@@ -372,7 +407,7 @@ fn managed_to_raw(objects: &ManagedObjects) -> Vec<RawDevice> {
 /// one-shot call instead of a polling loop, and filtered to `Paired` rather
 /// than "newly seen this scan window".
 pub fn list_paired_devices(handle: &BtHandle) -> Result<Vec<PairedDevice>, AppError> {
-    let om = zbus::blocking::Proxy::new(&handle.conn, BLUEZ_DEST, "/", "org.freedesktop.DBus.ObjectManager")
+    let om = BlockingProxy::new(&handle.conn, BLUEZ_DEST, "/", "org.freedesktop.DBus.ObjectManager")
         .map_err(|e| AppError::failed(format!("ObjectManager proxy: {e}")))?;
     let reply = om
         .call_method("GetManagedObjects", &())
@@ -391,7 +426,7 @@ pub fn list_paired_devices(handle: &BtHandle) -> Result<Vec<PairedDevice>, AppEr
 /// real reconnect can take a few seconds.
 pub fn connect_device(handle: &BtHandle, address: &str) -> Result<(), AppError> {
     let path = address_to_device_path(address);
-    zbus::blocking::Proxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
+    BlockingProxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
         .map_err(AppError::failed)
         .and_then(|p| p.call_method("Connect", &()).map(|_| ()).map_err(|e| AppError::failed(format!("Connect: {e}"))))
 }
@@ -400,7 +435,7 @@ pub fn connect_device(handle: &BtHandle, address: &str) -> Result<(), AppError> 
 /// the pairing/bond.
 pub fn disconnect_device(handle: &BtHandle, address: &str) -> Result<(), AppError> {
     let path = address_to_device_path(address);
-    zbus::blocking::Proxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
+    BlockingProxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
         .map_err(AppError::failed)
         .and_then(|p| p.call_method("Disconnect", &()).map(|_| ()).map_err(|e| AppError::failed(format!("Disconnect: {e}"))))
 }
@@ -429,7 +464,7 @@ fn scan_poll_loop(
     duration: Duration,
     interval: Duration,
 ) {
-    let om = match zbus::blocking::Proxy::new(&conn, BLUEZ_DEST, "/", "org.freedesktop.DBus.ObjectManager") {
+    let om = match BlockingProxy::new(&conn, BLUEZ_DEST, "/", "org.freedesktop.DBus.ObjectManager") {
         Ok(p) => p,
         Err(e) => {
             error!("bt: ObjectManager proxy failed: {e}");
@@ -441,7 +476,7 @@ fn scan_poll_loop(
         if let Ok(reply) = om.call_method("GetManagedObjects", &()) {
             if let Ok(map) = reply
                 .body()
-                .deserialize::<std::collections::HashMap<zbus::zvariant::OwnedObjectPath, std::collections::HashMap<String, std::collections::HashMap<String, OwnedValue>>>>()
+                .deserialize::<std::collections::HashMap<zbus::OwnedObjectPath, std::collections::HashMap<String, std::collections::HashMap<String, OwnedValue>>>>()
             {
                 for ifaces in map.values() {
                     if let Some(dev) = ifaces.get("org.bluez.Device1") {
@@ -485,7 +520,7 @@ pub fn pair(handle: &BtHandle, address: &str, events: &Sender<AgentEvent>) {
         );
     }
     let path = address_to_device_path(address);
-    let result = zbus::blocking::Proxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
+    let result = BlockingProxy::new(&handle.conn, BLUEZ_DEST, path.as_str(), "org.bluez.Device1")
         .map_err(|e| e.to_string())
         .and_then(|p| p.call_method("Pair", &()).map(|_| ()).map_err(|e| e.to_string()));
 
@@ -568,16 +603,16 @@ mod tests {
         let mut out = ManagedObjects::new();
         for (path, address, name, paired, connected) in devices {
             let mut props: std::collections::HashMap<String, OwnedValue> = std::collections::HashMap::new();
-            props.insert("Address".into(), zbus::zvariant::Value::from(*address).try_to_owned().unwrap());
+            props.insert("Address".into(), zbus::Variant::from(*address).try_to_owned().unwrap());
             if let Some(n) = name {
-                props.insert("Name".into(), zbus::zvariant::Value::from(*n).try_to_owned().unwrap());
+                props.insert("Name".into(), zbus::Variant::from(*n).try_to_owned().unwrap());
             }
-            props.insert("Paired".into(), zbus::zvariant::Value::from(*paired).try_to_owned().unwrap());
-            props.insert("Connected".into(), zbus::zvariant::Value::from(*connected).try_to_owned().unwrap());
+            props.insert("Paired".into(), zbus::Variant::from(*paired).try_to_owned().unwrap());
+            props.insert("Connected".into(), zbus::Variant::from(*connected).try_to_owned().unwrap());
             let mut ifaces: std::collections::HashMap<String, std::collections::HashMap<String, OwnedValue>> =
                 std::collections::HashMap::new();
             ifaces.insert("org.bluez.Device1".into(), props);
-            out.insert(zbus::zvariant::OwnedObjectPath::try_from(*path).unwrap(), ifaces);
+            out.insert(zbus::OwnedObjectPath::try_from(*path).unwrap(), ifaces);
         }
         out
     }
@@ -599,7 +634,7 @@ mod tests {
     fn non_device1_interfaces_are_never_paired_devices() {
         let mut objects = ManagedObjects::new();
         objects.insert(
-            zbus::zvariant::OwnedObjectPath::try_from("/org/bluez/hci0").unwrap(),
+            zbus::OwnedObjectPath::try_from("/org/bluez/hci0").unwrap(),
             std::collections::HashMap::new(),
         );
         assert!(managed_to_raw(&objects).is_empty());

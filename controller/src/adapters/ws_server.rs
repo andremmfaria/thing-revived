@@ -179,13 +179,13 @@ fn handle_client(stream: TcpStream, state: Arc<ClientContext>) {
     thread::spawn(move || loop {
         match rx.recv_timeout(ping_interval) {
             Ok(json) => {
-                if ws_write.send(Message::Text(json)).is_err() {
+                if ws_write.send(Message::Text(json.into())).is_err() {
                     break;
                 }
             }
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
                 // Idle ping so dead connections get noticed promptly.
-                if ws_write.send(Message::Ping(Vec::new())).is_err() {
+                if ws_write.send(Message::Ping(Vec::new().into())).is_err() {
                     break;
                 }
             }
