@@ -3,8 +3,8 @@
 
 use crate::app::error::AppError;
 use crate::ports::KeyReplay;
-use evdev::uinput::{VirtualDevice, VirtualDeviceBuilder};
-use evdev::{AttributeSet, EventType, InputEvent, Key};
+use evdev::uinput::VirtualDevice;
+use evdev::{AttributeSet, EventType, InputEvent, KeyCode};
 
 pub struct UinputReplay {
     dev: VirtualDevice,
@@ -15,10 +15,10 @@ impl UinputReplay {
     /// keep behaving like ordinary keystrokes in the browser. Panics at
     /// startup if /dev/uinput is unusable, as before.
     pub fn build() -> UinputReplay {
-        let mut keys = AttributeSet::<Key>::new();
-        keys.insert(Key::KEY_M);
-        keys.insert(Key::KEY_ENTER);
-        let dev = VirtualDeviceBuilder::new()
+        let mut keys = AttributeSet::<KeyCode>::new();
+        keys.insert(KeyCode::KEY_M);
+        keys.insert(KeyCode::KEY_ENTER);
+        let dev = VirtualDevice::builder()
             .expect("uinput: /dev/uinput open failed")
             .name("thing-revived-passthrough")
             .with_keys(&keys)
@@ -31,6 +31,6 @@ impl UinputReplay {
 
 impl KeyReplay for UinputReplay {
     fn replay(&mut self, code: u16, value: i32) -> Result<(), AppError> {
-        self.dev.emit(&[InputEvent::new(EventType::KEY, code, value)]).map_err(AppError::failed)
+        self.dev.emit(&[InputEvent::new(EventType::KEY.0, code, value)]).map_err(AppError::failed)
     }
 }
