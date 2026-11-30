@@ -37,6 +37,8 @@ Phase 3, reduced terminal (M, 2 weeks):
 - [ ] 3a: host console view streaming allow-listed command output (protocol channel plus frontend pane); local on-device shells stay as they are.
 - [ ] 3b (optional): full host shell only over the USB NCM link through the existing `kiosk` ssh path, never over the radio.
 
+Backlog, after phase 2 ships: device-defined actions, meaning buttons created and edited on the device itself. Both modes are wanted: PC-defined actions (a config file on the host, synced to the device) ship first, device-defined ones come later and must still resolve to a host-side allow-listed template or need host approval, never carry commands from the device. Implementation plan: [`host-companion-plan.md`](host-companion-plan.md).
+
 Ranked risks to watch (section 10): multi-role BLE on this chip, macOS pairing and reconnect, throughput below estimate, security regressions from the auto-accepting agent, installer and signing load for three OSes.
 
 ## Backlog
