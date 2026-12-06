@@ -1,5 +1,5 @@
 /*
- * Device settings root screen (docs/research/device-settings-plan.md section
+ * Device settings root screen (docs/project/archive/plans/device-settings-plan.md section
  * 8.1): Unlock (or Lock now with a display countdown), Users, Groups, Reboot
  * device (hold-to-confirm) and USB mode. Every row after the first is
  * disabled (still highlightable) while the admin session is locked; the

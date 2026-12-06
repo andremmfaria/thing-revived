@@ -4,7 +4,7 @@ offset where the bandaid-less layout carves the data partition. x-systemd.makefs
 device without a filesystem signature, so /var would mount the stale 192 MiB filesystem. \
 thing-revived-data-guard.service (oneshot, ordered before the fsck, makefs and var.mount of data) \
 wipes the signature when blkid reports the label bandaid on PARTLABEL=data, so makefs formats it \
-fresh. It never blocks boot and exits 0 on every path (docs/research/bandaid-removal.md, risk \
+fresh. It never blocks boot and exits 0 on every path (docs/project/archive/plans/bandaid-removal.md, risk \
 table)."
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"

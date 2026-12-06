@@ -12,7 +12,7 @@ env:
 jobs:
   # Only the actually-shipped components get CI: the on-device terminal
   # daemon (daemon/), its static frontend/, and the controller daemon
-  # (controller/) - see docs/development.md for what's actually running
+  # (controller/) - see docs/project/reference/dev/development.md for what's actually running
   # today.
   terminal-agent:
     name: terminal agent (build + test)
@@ -22,6 +22,8 @@ jobs:
         working-directory: daemon
     steps:
       - uses: actions/checkout@v7
+      # Docs lint runs from daemon/ (the job's working directory), hence ../
+      - run: python3 ../.github/scripts/docs_lint.py
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/cache@v6
         with:

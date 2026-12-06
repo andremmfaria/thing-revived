@@ -6,7 +6,7 @@
 //! Layering: `domain` (pure) <- `services`/`app` (use `ports` traits) <-
 //! `adapters` (evdev, uinput, BlueZ, sysfs, systemctl, WebSocket). `run`
 //! below is the only place that picks concrete adapters. See
-//! docs/research/architecture-proposals/controller.md.
+//! docs/project/research/R-014-architecture-proposal-controller.md.
 
 pub mod adapters;
 pub mod app;

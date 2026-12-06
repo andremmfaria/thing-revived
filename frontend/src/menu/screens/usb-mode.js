@@ -1,5 +1,5 @@
 /*
- * USB mode screen (docs/research/device-settings-plan.md section 8.1): inline
+ * USB mode screen (docs/project/archive/plans/device-settings-plan.md section 8.1): inline
  * toggle rows Mode (Device/Host), SSH, ADB and UART. The value shown is always
  * the persisted one from the last device_settings event, never optimistic:
  * activating a row only sends device_settings_set with the opposite value.

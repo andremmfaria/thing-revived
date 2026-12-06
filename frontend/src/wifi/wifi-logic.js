@@ -1,8 +1,8 @@
 /*
- * Pure helpers for the Wi-Fi menu screens (docs/wifi.md). No DOM, no
+ * Pure helpers for the Wi-Fi menu screens (docs/project/reference/device/wifi.md). No DOM, no
  * WebSocket, no globals from the other modules, so the same file loads as a classic
  * <script> in the kiosk (window.TR.wifiLogic) and under node for the tests in
- * frontend/tests/. Plain ES6, same syntax limits as every other source (docs/research/architecture-proposals/frontend.md section 1.6).
+ * frontend/tests/. Plain ES6, same syntax limits as every other source (docs/project/research/R-016-architecture-proposal-frontend.md section 1.6).
  */
 (function (root) {
   'use strict';

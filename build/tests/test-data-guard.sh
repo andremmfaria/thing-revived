@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Host check for thing-revived-data-guard (docs/research/bandaid-removal.md, risk "Old bandaid
+# Host check for thing-revived-data-guard (docs/project/archive/plans/bandaid-removal.md, risk "Old bandaid
 # superblock at the new data start"). Renders the shipped script the way the recipe's do_install
 # does, with every path pointed at a scratch dir of fakes, and checks: a stale bandaid label is
 # wiped, an ext4 data label is untouched, unreadable and absent devices and a mounted device exit

@@ -1,5 +1,5 @@
 /*
- * Pure helpers for the first-boot password screen (docs/research/
+ * Pure helpers for the first-boot password screen (docs/project/archive/plans/
  * user-management-plan-delta-password-auth.md sections 5 and 6) and for the
  * Phase 2a/2b account menu (validation that mirrors the controller, confirm
  * values, key line sanity check, error text). No DOM; the same file loads as a

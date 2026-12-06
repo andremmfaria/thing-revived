@@ -67,7 +67,7 @@ pub enum ClientCommand {
     TimezoneSet { value: String },
     #[serde(rename = "timezone_list_get")]
     TimezoneListGet {},
-    // --- Device settings (docs/research/device-settings-plan.md section
+    // --- Device settings (docs/project/archive/plans/device-settings-plan.md section
     // 3.2). ---
     /// Reads the live and persisted device settings. Not gated by the
     /// admin session: the status badge needs the live adb and uart state
@@ -103,8 +103,8 @@ pub enum ClientCommand {
     #[serde(rename = "wifi_forget")]
     WifiForget { ssid: String },
 
-    // --- Users (docs/research/user-management-plan.md section 8, amended by
-    // docs/research/user-management-plan-delta-password-auth.md section 5.6) ---
+    // --- Users (docs/project/archive/plans/user-management-plan.md section 8, amended by
+    // docs/project/archive/plans/user-management-plan-delta-password-auth.md section 5.6) ---
     /// The frontend is ready and asks for the first-boot state. Reply:
     /// `user_bootstrap`, plus `user_bootstrap_secret` while the password is
     /// showing. Generation and acknowledgement are never wire commands: they

@@ -1,5 +1,5 @@
 /*
- * Wi-Fi screens (docs/wifi.md): status home, scan list, password entry (real
+ * Wi-Fi screens (docs/project/reference/device/wifi.md): status home, scan list, password entry (real
  * <input> or knob character picker), connecting/result, saved networks and
  * forget confirmation, plus the controller-event reactions. All Wi-Fi
  * knowledge lives in this file and in wifi/wifi-logic.js; the generic menu

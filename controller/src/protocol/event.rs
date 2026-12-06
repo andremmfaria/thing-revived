@@ -7,7 +7,7 @@ use super::command::Secret;
 use serde::Serialize;
 
 /// Wire protocol for the settings-menu backend extension
-/// (docs/research/settings-menu-feasibility.md §4/§5/§7/§9). This is the
+/// (docs/project/research/R-011-settings-menu-feasibility.md §4/§5/§7/§9). This is the
 /// contract the frontend menu UI is built against - field shapes here are
 /// the source of truth, not any example quoted in the design doc.
 #[derive(Serialize, Clone, Debug)]
@@ -83,7 +83,7 @@ pub enum BridgeEvent {
     #[serde(rename = "settings_error")]
     SettingsError { context: String, message: String },
 
-    // --- Device settings (docs/research/device-settings-plan.md section
+    // --- Device settings (docs/project/archive/plans/device-settings-plan.md section
     // 3.2). Carries no secret, only the four setting values. ---
     /// Live and persisted device settings, in reply to `device_settings_get`
     /// and broadcast on every change. `mode`, `ssh`, `adb` and `uart` are
@@ -110,7 +110,7 @@ pub enum BridgeEvent {
     #[serde(rename = "device_rebooting")]
     DeviceRebooting {},
 
-    // --- Wi-Fi (docs/wifi.md). No event ever carries a password. ---
+    // --- Wi-Fi (docs/project/reference/device/wifi.md). No event ever carries a password. ---
     /// A wireless interface appeared or disappeared (adapter hotplug).
     /// The menu shows the Wi-Fi item only while `available` is true.
     #[serde(rename = "wifi_available")]
@@ -148,8 +148,8 @@ pub enum BridgeEvent {
     #[serde(rename = "wifi_error")]
     WifiError { context: String, message: String },
 
-    // --- Users (docs/research/user-management-plan.md section 8, amended by
-    // docs/research/user-management-plan-delta-password-auth.md section 5.6).
+    // --- Users (docs/project/archive/plans/user-management-plan.md section 8, amended by
+    // docs/project/archive/plans/user-management-plan-delta-password-auth.md section 5.6).
     // All `user_*`, `group_*` and `ssh_key_*` replies are meant for the
     // requesting connection only (`user_bootstrap` is also broadcast on every
     // phase change) and are logged by type only. ---

@@ -1,5 +1,5 @@
 SUMMARY = "Persistent device settings boot apply: early unit, late unit, failsafe unit, sshd.socket gate"
-DESCRIPTION = "Ships the boot-time half of the Device settings feature (docs/research/\
+DESCRIPTION = "Ships the boot-time half of the Device settings feature (docs/project/archive/plans/\
 device-settings-plan.md section 4.4). thing-revived-device-settings.service (unit A, early, \
 DefaultDependencies=no, file writes only) loads or seeds /var/lib/thing-revived/device-settings.json, \
 mirrors Mode to boot-role and writes or removes /run/thing-revived/ssh-off. \

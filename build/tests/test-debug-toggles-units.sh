@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ordering-cycle check for the device-settings unit set that is SHIPPED DISABLED: the adbd and
 # usb-bind pair, the uart-root console unit and the stock serial getty, together with the boot
-# apply units (docs/research/device-settings-plan.md sections 4.4 and 7.2). `systemd-analyze
+# apply units (docs/project/archive/plans/device-settings-plan.md sections 4.4 and 7.2). `systemd-analyze
 # verify` exits 0 even when it prints an ordering cycle, so its TEXT output is what gets checked,
 # the same pattern build/checks/rootfs_selftest.sh and build/checks/check_unit_graph.sh use. The
 # sshd.socket side of the graph is covered by check_unit_graph.sh and is not repeated here.

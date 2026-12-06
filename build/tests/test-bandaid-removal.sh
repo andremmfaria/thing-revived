@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Host check for the bandaid partition removal and the baked tool set
-# (docs/research/bandaid-removal.md). Asserts the prod image bbappend carries the overrides, the
+# (docs/project/archive/plans/bandaid-removal.md). Asserts the prod image bbappend carries the overrides, the
 # project wks has no bandaid part line and keeps the other five parts, the fstab strip function
 # works (extracted from the bbappend and run against fixtures, with a negative case), and the
 # packagegroup bbappend drops the placeholder daemon. It does not run bitbake.

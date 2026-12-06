@@ -1,5 +1,5 @@
 //! Wi-Fi status/scan/connect/forget service for the settings menu. See
-//! docs/wifi.md. No WS/serde dependency: `app::wire_map` maps `WifiEvent`
+//! docs/project/reference/device/wifi.md. No WS/serde dependency: `app::wire_map` maps `WifiEvent`
 //! onto `BridgeEvent`.
 //!
 //! Secrets: a password only ever travels WS -> `connect` -> one
@@ -144,7 +144,7 @@ impl Wifi {
             }
             if let Some(ifname) = &now {
                 // The udev rule normally started the unit already; this is
-                // the fallback for a rule that did not fire (docs/wifi.md).
+                // the fallback for a rule that did not fire (docs/project/reference/device/wifi.md).
                 if !ctrl_dir(&self.cfg).join(ifname).exists()
                     && last_start_attempt.is_none_or(|t| t.elapsed() >= service_start_retry)
                 {

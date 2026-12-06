@@ -1,6 +1,6 @@
 //! Bluetooth power/scan/pairing over BlueZ's D-Bus API. See
-//! docs/research/settings-menu-feasibility.md §4 and
-//! docs/research/bt-peripheral-pairing-workflow.md §4 (agent mechanics).
+//! docs/project/research/R-011-settings-menu-feasibility.md §4 and
+//! docs/project/research/R-010-bt-peripheral-pairing-workflow.md §4 (agent mechanics).
 //!
 //! D-Bus client choice: `zbus` (async API driven through `zbus::block_on`), not `busctl`/`dbus-send`
 //! subprocesses - see the doc comment on `register_agent()` for why a
@@ -96,7 +96,7 @@ pub struct BtHandle {
     pub conn: Connection,
     pending_confirm: Arc<Mutex<Option<Sender<bool>>>>,
     /// Set by `pair()` right before every `Device1.Pair()` call, per
-    /// docs/research/settings-menu-feasibility.md §13.5: true iff the target
+    /// docs/project/research/R-011-settings-menu-feasibility.md §13.5: true iff the target
     /// device was just detected as an HID keyboard/peripheral (via
     /// `device_is_hid_keyboard()`), in which case `Agent::request_confirmation`
     /// auto-accepts instead of round-tripping to the WS client - a keyboard has
@@ -219,7 +219,7 @@ impl Agent {
 }
 
 /// Detects whether `address` is an HID keyboard/peripheral, per
-/// docs/research/settings-menu-feasibility.md §13.4/§13.5: OR of three
+/// docs/project/research/R-011-settings-menu-feasibility.md §13.4/§13.5: OR of three
 /// independent `Device1` signals (Class-of-Device, Icon, advertised HID
 /// UUIDs), any one hit counting as a match since none alone is universally
 /// populated (`Class`/`Icon` are optional per BlueZ's own doc; BLE-only

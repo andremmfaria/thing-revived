@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ordering-cycle check for the device-settings boot units (docs/research/device-settings-plan.md
+# Ordering-cycle check for the device-settings boot units (docs/project/archive/plans/device-settings-plan.md
 # sections 4.4, 7.2 item 10 and P0.5). `systemd-analyze verify` exits 0 even when it prints an
 # ordering cycle, so the TEXT output is what gets checked: the script fails on any line
 # containing 'ordering cycle' (which covers 'Found ordering cycle') or 'Found dependency', and

@@ -1,5 +1,5 @@
 /*
- * Pure helpers for the Device settings screens (docs/research/
+ * Pure helpers for the Device settings screens (docs/project/archive/plans/
  * device-settings-plan.md sections 3.2 and 8.1): device_settings_error.code to
  * plain words, the mm:ss unlock countdown, and row/note label helpers. No DOM.
  *

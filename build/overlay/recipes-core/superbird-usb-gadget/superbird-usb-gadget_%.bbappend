@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-# Runtime adb setting (docs/research/device-settings-plan.md sections 4.4 and 5.1). The upstream
+# Runtime adb setting (docs/project/archive/plans/device-settings-plan.md sections 4.4 and 5.1). The upstream
 # recipe (meta-superbird/recipes-core/superbird-usb-gadget/superbird-usb-gadget_0.1.bb) already
 # installs android-tools-adbd.service.d/superbird.conf, which gates adbd on
 # /etc/usb-debugging-enabled with ConditionPathExists and binds the UDC itself on start. That
@@ -10,7 +10,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 # "zz-" wins) and:
 #   - clears the inherited ConditionPathExists, so a manual or runtime `systemctl start
 #     android-tools-adbd.service` always runs instead of silently no-op-ing now that the marker
-#     is gone (docs/research/debug-toggles-spikes.md consequence 3).
+#     is gone (docs/project/archive/notes/debug-toggles-spikes.md consequence 3).
 #   - adds Conflicts=/After= against thing-revived-usb-bind.service, the mutually exclusive
 #     counterpart (build/overlay/recipes-extended/thing-revived-usb-bind), so starting either side
 #     stops the other and releases the UDC before the new side binds it.

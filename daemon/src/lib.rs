@@ -3,7 +3,7 @@
 //! Spawns one PTY-backed child per configured session (a local shell) and relays PTY I/O to WebSocket clients on
 //! ws://127.0.0.1:8766 by default (override with `[server] bind` or
 //! TERMINAL_AGENT_BIND, see net.rs). The wire protocol is documented in
-//! protocol.rs and docs/terminal.md. Sync and threaded on purpose: plain
+//! protocol.rs and docs/project/reference/device/terminal.md. Sync and threaded on purpose: plain
 //! `tungstenite`, one OS thread per client, no async runtime.
 //!
 //! Module map: `utils` (config, logging, types), `protocol` (typed messages),

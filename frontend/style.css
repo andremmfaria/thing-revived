@@ -52,7 +52,7 @@ html, body {
   border: 1px solid var(--line);
   border-radius: 3px;
   cursor: default; /* no mouse on-device; tabs switch via the physical
-                       buttons through the bridge daemon, see docs/terminal.md */
+                       buttons through the bridge daemon, see docs/project/reference/device/terminal.md */
 }
 
 .tab.active {
@@ -151,7 +151,7 @@ html, body {
   box-shadow: 0 0 6px rgba(255, 181, 71, 0.55);
 }
 
-/* --- Settings menu overlay (docs/research/settings-menu-feasibility.md §2.4) ---
+/* --- Settings menu overlay (docs/project/research/R-011-settings-menu-feasibility.md §2.4) ---
    Visual design per that doc's cited precedent: flat single-column list,
    reverse-video fill on the highlighted row, reusing this project's
    existing dark/monospace/status-dot visual language rather than a new
@@ -305,7 +305,7 @@ html, body {
   display: none;
 }
 
-/* --- Wi-Fi screens (docs/wifi.md) --- */
+/* --- Wi-Fi screens (docs/project/reference/device/wifi.md) --- */
 
 .menu-row-secondary {
   min-width: 96px;
@@ -499,7 +499,7 @@ html, body {
   user-select: none;
 }
 
-/* --- Account screens (docs/research/user-management-plan.md section 10) --- */
+/* --- Account screens (docs/project/archive/plans/user-management-plan.md section 10) --- */
 
 /* The one-time generated password: large, not selectable, not an input. */
 .menu-row.secret-row {

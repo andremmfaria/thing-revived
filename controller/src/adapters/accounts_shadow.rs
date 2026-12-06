@@ -8,7 +8,7 @@
 //! - `EtcFiles` (`AccountFiles`): the `/etc` overlay reconcile and the key
 //!   store housekeeping.
 //!
-//! Behaviour taken from docs/research/user-management-spikes.md: `usermod
+//! Behaviour taken from docs/project/archive/notes/user-management-spikes.md: `usermod
 //! --unlock` on a `!`-only hash exits 0 and changes nothing, so the hash is
 //! checked here first; `loginctl terminate-user` exits 1 for an account with
 //! no logind session, which is not an error; processes are found by real uid

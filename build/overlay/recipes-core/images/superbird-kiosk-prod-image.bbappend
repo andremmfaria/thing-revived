@@ -38,7 +38,7 @@ IMAGE_INSTALL:append = " \
 # derives each package's RDEPENDS from modules.dep, so rtw88_core/rtw88_usb/mt76*/rt2x00*,
 # mac80211, cfg80211 and libarc4 follow automatically (cfg80211 and mac80211 are also named for clarity).
 # The Wi-Fi runtime config (wpa_supplicant unit, networkd file, tmpfiles) is thing-revived-wifi-config;
-# networks are added from the on-device settings menu (docs/wifi.md).
+# networks are added from the on-device settings menu (docs/project/reference/device/wifi.md).
 IMAGE_INSTALL:append = " \
     kernel-module-cfg80211 \
     kernel-module-mac80211 \
@@ -125,7 +125,7 @@ IMAGE_INSTALL:append = " \
 BAD_RECOMMENDATIONS += "vim-help vim-tutor"
 
 # ---------------------------------------------------------------------------
-# Bandaid partition removal (docs/research/bandaid-removal.md). All of it lives here, not in kas
+# Bandaid partition removal (docs/project/archive/plans/bandaid-removal.md). All of it lives here, not in kas
 # local_conf: the recipe's own plain "=" assignments in superbird-kiosk-image-base.inc beat a
 # local.conf "=", while a bbappend is parsed after the recipe and wins.
 # ---------------------------------------------------------------------------
@@ -177,7 +177,7 @@ thing_revived_assert_data_guard () {
 }
 
 # ---------------------------------------------------------------------------
-# Account lockdown (docs/research/user-management-plan.md, section 4).
+# Account lockdown (docs/project/archive/plans/user-management-plan.md, section 4).
 # ---------------------------------------------------------------------------
 
 # kas/base.yml puts these four into EXTRA_IMAGE_FEATURES, which bitbake.conf
@@ -189,7 +189,7 @@ IMAGE_FEATURES:remove = "allow-empty-password allow-root-login empty-root-passwo
 
 # Dev flags, passed in by build-image.sh through the generated kas file. Only
 # the value 1 enables; the post-commands below treat anything else as off. Since the
-# device settings rework (docs/research/device-settings-plan.md section 4.3) they no longer
+# device settings rework (docs/project/archive/plans/device-settings-plan.md section 4.3) they no longer
 # touch any unit: they are only the first-boot and per-image seed of the persisted adb and
 # uart settings (/usr/share/thing-revived/device-seed.json).
 THING_REVIVED_ENABLE_ADB ?= "0"
@@ -235,7 +235,7 @@ ROOTFS_POSTPROCESS_COMMAND += "thing_revived_pam "
 # after do_rootfs, on the same ${IMAGE_ROOTFS} and before any image is written.
 IMAGE_PREPROCESS_COMMAND += "thing_revived_assert_accounts "
 
-# UART root console (docs/research/device-settings-plan.md sections 4.4 and 7.1).
+# UART root console (docs/project/archive/plans/device-settings-plan.md sections 4.4 and 7.1).
 # thing-revived-uart-root@.service (build/overlay/recipes-extended/thing-revived-uart-root)
 # always ships and is DISABLED: nothing is symlinked into getty.target.wants. Whether the root
 # console runs is decided at boot by thing-revived-device-apply.service from the persisted UART
@@ -283,7 +283,7 @@ thing_revived_console_gate () {
     fi
 }
 
-# Device settings seed (docs/research/device-settings-plan.md sections 4.3 and 7.1). Replaces the
+# Device settings seed (docs/project/archive/plans/device-settings-plan.md sections 4.3 and 7.1). Replaces the
 # old adb/usb-bind enablement gate. Both adbd and usb-bind ship DISABLED on every build (no wants
 # symlink anywhere; thing-revived-device-apply.service starts exactly one of them at boot from
 # the persisted settings, and either side can be started live because Conflicts= is set on both

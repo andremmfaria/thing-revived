@@ -3,7 +3,7 @@
 //! Wi-Fi uses wpa_supplicant's unix-socket control interface (the same
 //! protocol `wpa_cli` speaks), not its D-Bus API: persistence is one
 //! documented command (`SAVE_CONFIG`), the text protocol is unit-testable with
-//! captured-format fixtures, and no extra crate is needed. See docs/wifi.md.
+//! captured-format fixtures, and no extra crate is needed. See docs/project/reference/device/wifi.md.
 
 pub mod events;
 pub mod scan;

@@ -1,5 +1,5 @@
 /*
- * Shared pieces of the account screens (docs/research/user-management-plan.md
+ * Shared pieces of the account screens (docs/project/archive/plans/user-management-plan.md
  * section 10, task T-P2.6): the text field registry,
  * the locked-session gate and small row builders. Not a screen module itself;
  * accounts.js and accounts-groups.js call create(deps) and build on it.

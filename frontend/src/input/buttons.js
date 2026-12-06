@@ -1,6 +1,6 @@
 /*
  * Hardware button vocabulary. Real Linux KEY_* codes on /dev/input/event0
- * (docs/research/button-knob-clock-design.md): KEY_ESC=1, KEY_1..KEY_4=2..5,
+ * (docs/project/research/R-009-button-knob-clock-design.md): KEY_ESC=1, KEY_1..KEY_4=2..5,
  * KEY_ENTER=28. evdev values: 1 press, 0 release, 2 autorepeat.
  *
  * Knob push double delivery (documented here, handled by the interaction

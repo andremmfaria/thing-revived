@@ -27,7 +27,7 @@
 # /usr/share/thing-revived/device-seed.json. The on-device Device settings menu then persists
 # the user's choices in /var/lib/thing-revived/device-settings.json, and the flags only seed
 # that file (first boot, or when the image id below changes); they do not override it on later
-# boots (docs/research/device-settings-plan.md).
+# boots (docs/project/archive/plans/device-settings-plan.md).
 #
 # THING_REVIVED_IMAGE_ID is computed here on every run (UTC timestamp + short git rev, or
 # "nogit"), never set by the caller. It is written into the seed file and drives the reseed
@@ -49,7 +49,7 @@
 # kas-container (docker-based) on PATH for the actual build step.
 #
 # NOTE: a real Yocto build needs 50-100GB+ free disk for tmp/sstate/downloads
-# and multiple hours of wall clock - see docs/yocto-build-and-flash.md ("The build/flash scripts").
+# and multiple hours of wall clock - see docs/project/reference/dev/yocto-build-and-flash.md ("The build/flash scripts").
 # Don't run this on a disk-constrained host.
 
 set -euo pipefail

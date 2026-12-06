@@ -1,5 +1,5 @@
 /*
- * Account menu screens, core (docs/research/user-management-plan.md section
+ * Account menu screens, core (docs/project/archive/plans/user-management-plan.md section
  * 10, task T-P2.6): unlock with the admin password, user list, user detail
  * (lock, password, remove), add user, one-time password display, the
  * destructive confirms, and every controller reaction of the whole section

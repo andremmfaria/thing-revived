@@ -1,5 +1,5 @@
 //! Screen brightness via the standard Linux kernel backlight sysfs ABI. See
-//! docs/research/settings-menu-feasibility.md section 5. Confirmed live on
+//! docs/project/research/R-011-settings-menu-feasibility.md section 5. Confirmed live on
 //! this device: node `backlight` (`/sys/class/backlight/backlight/`),
 //! `max_brightness` = 160. Paths come from `[display]` in controller.toml.
 

@@ -1,5 +1,5 @@
 SUMMARY = "Templated root-autologin console unit, runtime-toggleable per instance"
-DESCRIPTION = "Ships thing-revived-uart-root@.service unconditionally (docs/research/\
+DESCRIPTION = "Ships thing-revived-uart-root@.service unconditionally (docs/project/archive/plans/\
 device-settings-plan.md sections 4.4 and 7.1). The unit always exists on the rootfs and is DISABLED \
 on every build (no getty.target.wants symlink): thing-revived-device-apply.service starts it for \
 ttyAML0 at boot when the persisted UART setting is on, and the controller starts and stops it live. \

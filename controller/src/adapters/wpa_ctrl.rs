@@ -16,7 +16,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 
 // Paths and timings (`[wifi]` in controller.toml, see `WifiConfig`). `/var`
-// is the data partition on this image (docs/wifi.md), so state_dir and
+// is the data partition on this image (docs/project/reference/device/wifi.md), so state_dir and
 // conf_path survive reboots while `/etc` does not. The `ctrl_interface=`
 // directory holds the sockets, `<dir>/<ifname>`; `WPA_CTRL_DIR` overrides it
 // so tests can point at a fake supplicant.

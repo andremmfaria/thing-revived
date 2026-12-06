@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/img/logo-wordmark.svg" alt="thing-revived" width="420">
+  <img src="design/logo/logo-wordmark.svg" alt="thing-revived" width="420">
 </p>
 
 <p align="center">
-  <img src="docs/img/10-dock-wifi-ping.jpg" alt="A Car Thing in a USB-C dock, showing a terminal with a successful ping over Wi-Fi" width="520">
+  <img src="design/screenshots/10-dock-wifi-ping.jpg" alt="A Car Thing in a USB-C dock, showing a terminal with a successful ping over Wi-Fi" width="520">
   <br>
   <em>A Car Thing in a USB-C dock running the on-device terminal, with Wi-Fi up and a ping succeeding.</em>
 </p>
@@ -12,17 +12,17 @@ thing-revived revives the discontinued Spotify Car Thing (community codename sup
 
 ## What works today
 
-- Terminal: several live PTY sessions rendered with vendored xterm.js, typed from a Bluetooth keyboard, with the device buttons and knob handling session chrome (switch, interrupt, clear, respawn). See [docs/terminal.md](docs/terminal.md).
+- Terminal: several live PTY sessions rendered with vendored xterm.js, typed from a Bluetooth keyboard, with the device buttons and knob handling session chrome (switch, interrupt, clear, respawn). See [docs/project/reference/device/terminal.md](docs/project/reference/device/terminal.md).
 - Settings menu: Bluetooth, brightness, timezone and Wi-Fi.
-- Wi-Fi: verified on real hardware with a D-Link DWA-171 (rtw88_8821cu) through a USB-C dock in USB host mode. Ethernet through the dock also works. See [docs/wifi.md](docs/wifi.md).
-- Accounts: no SSH key is baked. On first boot the screen asks for the M button, generates and shows the `kiosk` password once, and the second M press confirms. `kiosk` signs in over SSH with that password or a key, root is locked, and a Users menu manages users, groups and keys. Implemented and host-tested but not yet built into an image or run on a device. See [docs/users.md](docs/users.md).
-- Both services run under systemd on the device and listen on loopback only. Full status and verification history: [docs/development.md](docs/development.md).
+- Wi-Fi: verified on real hardware with a D-Link DWA-171 (rtw88_8821cu) through a USB-C dock in USB host mode. Ethernet through the dock also works. See [docs/project/reference/device/wifi.md](docs/project/reference/device/wifi.md).
+- Accounts: no SSH key is baked. On first boot the screen asks for the M button, generates and shows the `kiosk` password once, and the second M press confirms. `kiosk` signs in over SSH with that password or a key, root is locked, and a Users menu manages users, groups and keys. Implemented and host-tested but not yet built into an image or run on a device. See [docs/project/reference/ops/users.md](docs/project/reference/ops/users.md).
+- Both services run under systemd on the device and listen on loopback only. Full status and verification history: [docs/project/reference/dev/development.md](docs/project/reference/dev/development.md).
 
 Not a goal: smart-home or Bluetooth-peripheral control. The terminal and settings menu are the deliverable.
 
 ## Quick start
 
-Build and flash the image with `build/build-image.sh` and `build/flash-image.sh`. The steps, prerequisites and device-access facts are in [docs/yocto-build-and-flash.md](docs/yocto-build-and-flash.md) and [build/README.md](build/README.md). Configuration lives in `config/*.toml`, installed on the device under `/etc/thing-revived/` (see [config/README.md](config/README.md)). Start with [docs/overview.md](docs/overview.md) for a map of the rest of the documentation.
+Build and flash the image with `build/build-image.sh` and `build/flash-image.sh`. The steps, prerequisites and device-access facts are in [docs/project/reference/dev/yocto-build-and-flash.md](docs/project/reference/dev/yocto-build-and-flash.md) and [build/README.md](build/README.md). Configuration lives in `config/*.toml`, installed on the device under `/etc/thing-revived/` (see [config/README.md](config/README.md)). Start with [docs/project/reference/architecture/overview.md](docs/project/reference/architecture/overview.md) for a map of the rest of the documentation.
 
 ## Repository layout
 
@@ -38,17 +38,17 @@ Build and flash the image with `build/build-image.sh` and `build/flash-image.sh`
 
 ## Documentation
 
-- [Overview](docs/overview.md)
-- [Current state](docs/development.md)
-- [Architecture](docs/architecture.md)
-- [Hardware](docs/hardware.md)
-- [Terminal](docs/terminal.md)
-- [Users and access](docs/users.md)
-- [Wi-Fi](docs/wifi.md)
-- [Build and flash](docs/yocto-build-and-flash.md)
-- [Dependency surface](docs/dependency-surface.md)
-- [TODO](docs/todo.md)
-- [Research](docs/research/)
+- [Overview](docs/project/reference/architecture/overview.md)
+- [Current state](docs/project/reference/dev/development.md)
+- [Architecture](docs/project/reference/architecture/architecture.md)
+- [Hardware](docs/project/reference/device/hardware.md)
+- [Terminal](docs/project/reference/device/terminal.md)
+- [Users and access](docs/project/reference/ops/users.md)
+- [Wi-Fi](docs/project/reference/device/wifi.md)
+- [Build and flash](docs/project/reference/dev/yocto-build-and-flash.md)
+- [Dependency surface](docs/project/reference/architecture/dependency-surface.md)
+- [TODO](docs/project/todo.md)
+- [Research](docs/project/research/)
 
 ## License
 

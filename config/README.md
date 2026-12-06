@@ -16,7 +16,7 @@ One TOML file per component. Each file is fully commented and its values equal t
 
 Agents (controller, terminal): the agent reads the path in its env var, falling back to `/etc/thing-revived/<name>.toml`. If the file is missing it runs on compiled-in defaults (the terminal agent logs a warning). If the file exists but is invalid it exits with status 78 (EX_CONFIG), so systemd shows a failed unit instead of silently running on the wrong values. The systemd units set the env vars explicitly (`Environment=CONTROLLER_CONFIG=/etc/thing-revived/controller.toml`, `Environment=TERMINAL_AGENT_CONFIG=/etc/thing-revived/terminal.toml`).
 
-Frontend: the kiosk browser (Chromium 147 on `file://`, no build step) cannot read TOML: a `file://` page has no TOML parser and cannot fetch local files (see the [Chromium 147 frontend audit](../docs/research/chromium-147-frontend-audit.md)). At image build time `build/tools/toml_to_js.py` converts `frontend.toml` into a classic script `window.THING_CONFIG = {...};` (sorted keys, ASCII only, deterministic) that `index.html` loads before its other scripts. The committed `frontend/config.generated.js` is a stub that only creates an empty `window.THING_CONFIG` so the app also works when served straight from the repo; the build overwrites only the copy staged for the image and never the committed stub. Never edit a generated file; edit `frontend.toml`.
+Frontend: the kiosk browser (Chromium 147 on `file://`, no build step) cannot read TOML: a `file://` page has no TOML parser and cannot fetch local files (see the [Chromium 147 frontend audit](../docs/project/research/R-021-chromium-147-frontend-audit.md)). At image build time `build/tools/toml_to_js.py` converts `frontend.toml` into a classic script `window.THING_CONFIG = {...};` (sorted keys, ASCII only, deterministic) that `index.html` loads before its other scripts. The committed `frontend/config.generated.js` is a stub that only creates an empty `window.THING_CONFIG` so the app also works when served straight from the repo; the build overwrites only the copy staged for the image and never the committed stub. Never edit a generated file; edit `frontend.toml`.
 
 ## Build flow
 
@@ -28,7 +28,7 @@ The device has no RTC. The system clock is synchronized over NTP by `systemd-tim
 
 ## controller.toml `[users]`
 
-The first-boot password screen (`docs/research/user-management-plan-delta-password-auth.md`, sections 4 and 5). Every default below equals the compiled-in value in `controller/src/utils/config.rs`, and a test pins `controller.toml` to those defaults.
+The first-boot password screen (`docs/project/archive/plans/user-management-plan-delta-password-auth.md`, sections 4 and 5). Every default below equals the compiled-in value in `controller/src/utils/config.rs`, and a test pins `controller.toml` to those defaults.
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Admin unlock verifies the password with `/sbin/unix_chkpwd`, which does not go t
 
 ## controller.toml `[device_settings]`
 
-The persisted SSH, ADB, UART and USB mode settings (Device settings, see `docs/hardware.md#device-settings` and `docs/users.md`). It replaces the former `[usb_role]` and `[debug_access]` sections, which controller.toml no longer accepts (an unknown key makes the agent exit 78, so a device that still carries an old file must be updated together with the new binary). Every default below equals the compiled-in value in `controller/src/utils/config.rs`. The boot apply subcommands (`controller-agent apply-device-settings early|late|failsafe`) never read this file: they use the same values compiled in, and a test pins the two together, so a stale or broken `controller.toml` cannot stop the boot apply.
+The persisted SSH, ADB, UART and USB mode settings (Device settings, see `docs/project/reference/device/hardware.md#device-settings` and `docs/project/reference/ops/users.md`). It replaces the former `[usb_role]` and `[debug_access]` sections, which controller.toml no longer accepts (an unknown key makes the agent exit 78, so a device that still carries an old file must be updated together with the new binary). Every default below equals the compiled-in value in `controller/src/utils/config.rs`. The boot apply subcommands (`controller-agent apply-device-settings early|late|failsafe`) never read this file: they use the same values compiled in, and a test pins the two together, so a stale or broken `controller.toml` cannot stop the boot apply.
 
 | Key | Default | Meaning |
 |---|---|---|

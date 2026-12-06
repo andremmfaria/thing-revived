@@ -1,5 +1,5 @@
 /*
- * Persistent DEBUG badge (docs/research/debug-toggles-plan.md section 6,
+ * Persistent DEBUG badge (docs/project/archive/plans/debug-toggles-plan.md section 6,
  * task T-D4.2): one generic indicator, visible on every screen including the
  * terminal, while either ADB or UART is enabled. Lives in the status bar
  * (index.html), outside the menu overlay, so it survives menu navigation and

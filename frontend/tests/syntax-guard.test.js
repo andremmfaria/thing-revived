@@ -1,7 +1,7 @@
 'use strict';
 // Fails if any shipped frontend source uses syntax or APIs newer than the
 // device kiosk's Chromium 69 (owner-confirmed; see
-// docs/research/architecture-proposals/frontend.md section 1.6).
+// docs/project/research/R-016-architecture-proposal-frontend.md section 1.6).
 //
 // Two layers:
 //  1. A token scan (own lexer: skips comments, strings, templates and regex

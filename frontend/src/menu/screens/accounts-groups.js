@@ -1,5 +1,5 @@
 /*
- * Account menu screens, Phase 2b (docs/research/user-management-plan.md
+ * Account menu screens, Phase 2b (docs/project/archive/plans/user-management-plan.md
  * section 10, task T-P2.6): per-user group membership toggles, the group
  * list with add and remove, and the per-user SSH key list with add and
  * remove. Reactions, timers and the shared helpers are in accounts.js and
