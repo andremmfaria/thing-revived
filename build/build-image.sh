@@ -34,11 +34,9 @@
 # rule: a new image id means the persisted settings are reseeded from the new flags.
 #
 # Checkout location (two modes):
-#   - Default (YOCTO_CHECKOUT unset): a FRESH clone every run, into a unique
-#     temp dir (/tmp/yocto-superbird-build-$$), left in place after a
-#     successful build so the sstate/downloads can be reused next time but
-#     never implicitly reused across runs unless you point YOCTO_CHECKOUT at
-#     it yourself.
+#   - Default (YOCTO_CHECKOUT unset): the persistent, gitignored checkout at
+#     build/yocto-superbird (cloned from upstream on first run, then reused so
+#     downloads/sstate-cache/ccache carry over between runs).
 #   - YOCTO_CHECKOUT=/path/to/existing/checkout: reuse an existing checkout
 #     at that path. If the path doesn't exist yet, it is created by cloning
 #     there instead of to a temp dir - set this to a persistent location
@@ -66,7 +64,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 ARTIFACT_DIR="${REPO_ROOT}/build/artifact"
 
-CHECKOUT="${YOCTO_CHECKOUT:-/tmp/yocto-superbird-build-$$}"
+CHECKOUT="${YOCTO_CHECKOUT:-${REPO_ROOT}/build/yocto-superbird}"
 
 # Config source (one TOML per component). CONFIG_DIR is overridable so the
 # CONFIG_ONLY mode can be tested against copies without touching config/.

@@ -18,3 +18,6 @@
 *.authorized_keys
 !/build/checks/fixtures/**
 __pycache__/
+
+# persistent upstream yocto-superbird checkout + downloads/sstate/ccache (build/build-image.sh default)
+/build/yocto-superbird/
